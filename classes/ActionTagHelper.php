@@ -55,7 +55,7 @@ class ActionTagHelper
             $field_annotation = $field['field_annotation'];
             $parsed_tags = self::parseActionTags($field_annotation);
             // \Plugin::log($tags, "DEBUG", "TAGS for $field_name");
-            foreach ($parsed_tags as $tag) {
+            foreach ($parsed_tags ?: [] as $tag) {
                 // All action-tags should be parsed as uppercase
                 $action_tag = strtoupper($tag['actiontag']);
 
